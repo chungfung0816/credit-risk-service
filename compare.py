@@ -35,3 +35,16 @@ for name, model in models.items():
     print("  Recall:   ", round(recall_score(y_val, guesses), 2))
     print("  Precision:", round(precision_score(y_val, guesses), 2))
     print("  Flagged:  ", guesses.sum(), "of", len(guesses))
+
+
+# 4. Work out what each model costs the bank and pick the cheapest
+costs = {}
+for name, model in models.items():
+    guesses = model.predict(X_val)
+    not_caught = ((y_val == 1) & (guesses == 0)).sum()
+    false_alarms = ((y_val == 0) & (guesses == 1)).sum()
+    costs[name] = not_caught * 5000 + false_alarms * 500
+    print(name, "costs RM", costs[name])
+
+winner = min(costs, key=costs.get)
+print("Winner:", winner)
