@@ -1,0 +1,4 @@
+
+
+py -m venv .venv   #terminal create env
+.venv\Scripts\python -m pip install pandas   #install pandas
