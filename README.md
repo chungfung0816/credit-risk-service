@@ -27,6 +27,9 @@ A bank wants to know early who may miss a payment, so it can contact them in tim
 | 6. Final model | `final.py` | Trained the winner on all the training data, tested it and saved it |
 | 7. Serve | `api.py` | Built an API that checks the input and returns a risk score |
 | 8. Test | `test_api.py` | Wrote automated tests for good and bad requests |
+| 9. Package | `Dockerfile` | Packed the API and model into a container with the same scikit-learn version used for training |
+| 10. Neural network | `neural.py` | Trained a small PyTorch network and compared it with the random forest |
+| 11. SQL | `queries.py` | Loaded the data into SQLite and compared customer groups |
 
 ## Why accuracy was not enough
 
@@ -54,6 +57,12 @@ Results on 4,795 validation customers:
 
 The gap between the last two is small, so different cost assumptions could change the winner.
 
+
+Why choose the random forest and not the model with the highest recall?
+
+Because recall counts only the customers you catch and ignores false alarms. A model that flags everyone gets a perfect recall of 1.0, but it's useless. So we chose by total cost to the bank.
+
+
 ## Final result
 
 On 5,993 test customers that the final model did not train on:
@@ -74,6 +83,9 @@ This is close to the validation result, which suggests the model works about as 
 | joblib | Saving and loading the trained model |
 | FastAPI and uvicorn | Building and running the API |
 | pytest | Automated tests |
+| PyTorch | Training the neural network |
+| SQLite | Asking questions with SQL |
+| Docker | Packaging the API |
 
 ## API example
 
@@ -97,9 +109,17 @@ A customer is flagged when the score is above 0.5. Requests with missing or wron
 
 Then open http://127.0.0.1:8000/docs to try it.
 
+## How to run it with Docker
+
+Run `final.py` first, because it creates `model.joblib`. Then:
+
+    docker build -t credit-risk .
+    docker run --rm -p 127.0.0.1:8000:8000 credit-risk
+
 ## Limits and next steps
 
 - The model still fails to catch about 4 in 10 customers who miss a payment.
 - The risk score is for ranking customers. It is not an exact probability.
 - It uses sex, age and marital status. A real bank would need to check that this is fair and legal.
 - Next: try other cut-off points than 0.5, compare with a PyTorch neural network, package it with Docker and deploy it to AWS.
+
