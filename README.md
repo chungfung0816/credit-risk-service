@@ -123,3 +123,9 @@ Run `final.py` first, because it creates `model.joblib`. Then:
 - It uses sex, age and marital status. A real bank would need to check that this is fair and legal.
 - Next: try other cut-off points than 0.5, compare with a PyTorch neural network, package it with Docker and deploy it to AWS.
 
+## Part of a series
+
+1. **Credit risk service** (this project): predicts who may miss a payment
+2. **Credit risk assistant** (planned): answers questions from credit policy documents
+3. **Credit risk platform** (planned): retrains and monitors this model automatically
+
